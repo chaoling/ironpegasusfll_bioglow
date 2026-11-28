@@ -39,6 +39,7 @@ def run5(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr):
     amBl.run_angle(130, 90)
     amBl.run_angle(100, -120)
     #=== Go back to Right Launch Area
+    db.settings(straight_speed=1080, straight_acceleration=10000)
     db.straight(-120)
     db.turn(-43)
     db.straight(-650)

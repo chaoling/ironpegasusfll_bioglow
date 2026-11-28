@@ -30,6 +30,7 @@ def run1(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr):
     db.straight(130)
     amBl.run_angle(1000,120)
     #=== Lift the Vine off the Tree ================================================
+    db.settings(straight_speed=1080, straight_acceleration=10000)
     db.straight(-110)
     db.turn(45)
     db.straight(-800)

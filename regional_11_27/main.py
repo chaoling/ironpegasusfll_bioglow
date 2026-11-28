@@ -43,30 +43,30 @@ while True:
     if csCl.color() == Color.RED and csDr.color() == Color.RED: #00, 1
         while not Button.CENTER in prime_hub.buttons.pressed():
             wait(0)
-        prime_hub.display.number(01)
+        prime_hub.display.number(1)
         run1(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr)
     elif csCl.color() == Color.RED and csDr.color() == Color.YELLOW: #01, 2
         while not Button.CENTER in prime_hub.buttons.pressed():
             wait(0)
-        prime_hub.display.number(02)
+        prime_hub.display.number(2)
         run2(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr)
     elif csCl.color() == Color.RED and csDr.color() == Color.GREEN: #02, 3
         while not Button.CENTER in prime_hub.buttons.pressed():
             wait(0)
-        prime_hub.display.number(03)
+        prime_hub.display.number(3)
         run3(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr)
     elif csCl.color() == Color.YELLOW and csDr.color() == Color.YELLOW: #11, 4
         while not Button.CENTER in prime_hub.buttons.pressed():
             wait(0)
-        prime_hub.display.number(04)
+        prime_hub.display.number(4)
         run4(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr)
     elif csCl.color() == Color.YELLOW and csDr.color() == Color.GREEN: #12, 5
         while not Button.CENTER in prime_hub.buttons.pressed():
             wait(0)
-        prime_hub.display.number(05)
+        prime_hub.display.number(5)
         run5(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr)
     elif csCl.color() == Color.YELLOW and csDr.color() == Color.BLUE: #13, 6
         while not Button.CENTER in prime_hub.buttons.pressed():
             wait(0)
-        prime_hub.display.number(06)
+        prime_hub.display.number(6)
         run6(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr)
