@@ -35,6 +35,7 @@ def run1(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr):
     run_angle_safe(amBl, speed=500, rotation_angle=120)
     prime_hub.display.char("B")
     #=== Lift the Vine off the Tree ================================================
+    db.settings(straight_speed=1080, straight_acceleration=10000)
     db.straight(-110)
     db.turn(45)
     db.straight(-800)

@@ -30,7 +30,8 @@ def run2(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr):
 #=== Lower speed and lift Drone Survey Drone ====================================
     db.settings(straight_speed=350)
     db.straight(550)
-    db.settings(straight_speed=1080)
+#=== Return to Left Launch Area =================================================
+    db.settings(straight_speed=1080, straight_acceleration=10000)
     db.straight(-600)
 
 if __name__ == "__main__":
