@@ -33,3 +33,15 @@ async def run_angle_safe_async(motor, speed, rotation_angle, timeout=2000):
         race=True,
     )
     motor.hold()
+
+def safe_turn(db, angle, absolute=False):
+    db.turn(angle, absolute=absolute, wait=False)
+
+    while not db.done():
+        if db.stalled():
+            db.stop()
+            wait(100)
+            return False
+        wait(10)
+
+    return True

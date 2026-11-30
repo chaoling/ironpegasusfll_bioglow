@@ -1,20 +1,9 @@
-from pybricks.tools import wait
-from safe import run_angle_safe
+from pybricks.parameters import Direction, Port, Stop, Color, Button
+from pybricks.tools import multitask, wait, StopWatch, run_task
+from safe import run_angle_safe, run_angle_safe_async, safe_turn
 
 # Run for Forest Elder and keystone species
 # Alignment - corner of Founder Edition
-
-def safe_turn(db, angle, absolute=True):
-    db.turn(angle, absolute=absolute, wait=False)
-
-    while not db.done():
-        if db.stalled():
-            db.stop()
-            wait(100)
-            return False
-        wait(10)
-
-    return True
 
 def run5(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr):
     db.use_gyro(True)

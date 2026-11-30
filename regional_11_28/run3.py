@@ -1,6 +1,6 @@
 from pybricks.parameters import Direction, Port, Stop, Color, Button
 from pybricks.tools import multitask, wait, StopWatch, run_task
-from safe import run_angle_safe, run_angle_safe_async
+from safe import run_angle_safe, run_angle_safe_async, safe_turn
 
 # New attachment for biocentric architecture
 # Finish the biocentric architecture mission from side.
