@@ -6,6 +6,7 @@ def run6(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr):
     db.use_gyro(True)
     prime_hub.display.char("R")
     db.settings(straight_speed=1080)
+    db.settings(straight_acceleration=450)
     db.straight(290)
 #=== Deposit Seeds =============================================================
     run_angle_safe(amBl, 500, 200)

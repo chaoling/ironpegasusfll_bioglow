@@ -42,7 +42,7 @@ def run3(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr):
     db.straight(255)
     #=== Collect Window to the Past Seed =======================================
     run_task(turn_arm())
-    db.straight(50)
+    db.straight(45)
     run_angle_safe(amFr, 1800,-130)
     #=== Go to Right Launch Area =============================================
     db.settings(straight_acceleration=700)

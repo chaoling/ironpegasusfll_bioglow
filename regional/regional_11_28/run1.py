@@ -70,6 +70,7 @@ def run1_backup(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr):
 #=== Lift the Vine off the Tree ================================================
     run_angle_safe(amBl, 1000, 80)
     db.straight(-100)
+    db.settings(straight_acceleration=10000)
     db.turn(45)
     db.straight(-800)
 

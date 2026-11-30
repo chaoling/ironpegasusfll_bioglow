@@ -22,8 +22,6 @@ def run4(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr):
     db.turn(93)
 #=== Push down Root Cover and return to Right Launch Area ======================
     db.straight(800)
-    db.turn(45)
-    db.straight(250)
 
 if __name__ == "__main__":
     from pybricks.hubs import PrimeHub
