@@ -54,6 +54,8 @@ def prepare_run(selected):
         db.use_gyro(False)
 
     db.reset(distance=0, angle=0)
+   
+
 
 
 def run_selected(selected):
@@ -77,7 +79,6 @@ menu_order = RUN_ORDER
 while True:
     selected = hub_menu(*menu_order)
     run_selected(selected)
-
     # Put the next run first, so it is highlighted when the menu reopens.
     next_index = (RUN_ORDER.index(selected) + 1) % len(RUN_ORDER)
     menu_order = RUN_ORDER[next_index:] + RUN_ORDER[:next_index]

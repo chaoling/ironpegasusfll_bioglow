@@ -1,12 +1,15 @@
 from pybricks.parameters import Direction, Port, Stop, Color, Button
 from pybricks.tools import multitask, wait, StopWatch, run_task
+from safe import run_angle_safe
 
 def run6(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr):
+    db.use_gyro(True)
+    prime_hub.display.char("R")
     db.settings(straight_speed=1080)
     db.straight(290)
 #=== Deposit Seeds =============================================================
-    amBl.run_angle(500, 200)
-    amBl.run_angle(500, -200)
+    run_angle_safe(amBl, 500, 200)
+    run_angle_safe(amBl, 500, -200)
     db.straight(-250)
 
 if __name__ == "__main__":

@@ -1,4 +1,5 @@
 from pybricks.tools import wait
+from safe import run_angle_safe
 
 def safe_turn(db, angle, absolute=False):
     db.turn(angle, absolute=absolute, wait=False)
@@ -14,6 +15,7 @@ def safe_turn(db, angle, absolute=False):
 
 def run2(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr):
     db.use_gyro(True)
+    prime_hub.display.char("R")
     db.settings(straight_speed=1080)
     db.settings(turn_rate=800)
     db.settings(turn_acceleration=450)
@@ -21,7 +23,7 @@ def run2(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr):
     safe_turn(db, 46)
     db.straight(430)
 #=== Take seed from Exploding Seeds =============================================
-    amBl.run_angle(1000, 265)
+    run_angle_safe(amBl, 1000, 265)
     db.settings(straight_speed=900)
     db.straight(-420)
     safe_turn(db, 44)

@@ -1,4 +1,5 @@
 from pybricks.tools import wait
+from safe import run_angle_safe
 
 # Run for Forest Elder and keystone species
 # Alignment - corner of Founder Edition
@@ -17,6 +18,7 @@ def safe_turn(db, angle, absolute=True):
 
 def run5(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr):
     db.use_gyro(True)
+    prime_hub.display.char("R")
     db.settings(straight_speed=1080)
     db.settings(straight_acceleration=450)
     db.settings(turn_rate=800)
@@ -36,8 +38,8 @@ def run5(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr):
     db.turn(-27)
     db.straight(160)
     #=== Drop Keystone Species =================================================
-    amBl.run_angle(130, 90)
-    amBl.run_angle(100, -120)
+    run_angle_safe(amBl, 130, 90)
+    run_angle_safe(amBl, 100, -120)
     #=== Go back to Right Launch Area
     db.settings(straight_speed=1080, straight_acceleration=10000)
     db.straight(-120)

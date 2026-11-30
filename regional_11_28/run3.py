@@ -1,5 +1,6 @@
 from pybricks.parameters import Direction, Port, Stop, Color, Button
 from pybricks.tools import multitask, wait, StopWatch, run_task
+from safe import run_angle_safe, run_angle_safe_async
 
 # New attachment for biocentric architecture
 # Finish the biocentric architecture mission from side.
@@ -7,16 +8,17 @@ from pybricks.tools import multitask, wait, StopWatch, run_task
 def run3(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr):
     async def turn_arm():
         await multitask(
-            amBl.run_angle(1800, 600), #930 originall
-            amFr.run_angle(1800,760),
+            run_angle_safe_async(amBl, 1800, 600), #930 originall
+            run_angle_safe_async(amFr, 1800, 760),
         )
     async def turn_arm2():
         await multitask(
             db.straight(550),
-            amBl.run_angle(1800, 400),
+            run_angle_safe_async(amBl, 1800, 400),
         )
 
     db.use_gyro(True)
+    prime_hub.display.char("R")
     db.settings(straight_speed=1080)
     db.settings(turn_rate=800)
     db.settings(straight_acceleration=700)
@@ -31,7 +33,7 @@ def run3(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr):
     db.settings(turn_acceleration=600)
     db.straight(99)
     #=== Push in Skylight ======================================================
-    amBl.run_angle(1000, -930)
+    run_angle_safe(amBl, 1000, -930)
     db.straight(-120)
     db.settings(straight_speed=1080)
     db.turn(45)
@@ -41,7 +43,7 @@ def run3(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr):
     #=== Collect Window to the Past Seed =======================================
     run_task(turn_arm())
     db.straight(50)
-    amFr.run_angle(1800,-130)
+    run_angle_safe(amFr, 1800,-130)
     #=== Go to Right Launch Area =============================================
     db.settings(straight_acceleration=700)
     db.settings(turn_acceleration=700)

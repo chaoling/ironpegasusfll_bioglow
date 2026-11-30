@@ -1,13 +1,15 @@
 from pybricks.parameters import Direction, Port, Stop, Color, Button
 from pybricks.tools import multitask, wait, StopWatch, run_task
+from safe import run_angle_safe
 
 def run4(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr):
     db.use_gyro(True)
+    prime_hub.display.char("R")
     db.settings(straight_speed=1080)
     db.settings(turn_rate=803)
     db.straight(770)
 #=== Lift up Fungus ============================================================
-    amBl.run_angle(700, -550)
+    run_angle_safe(amBl, 700, -550)
     db.straight(-83)
     db.turn(-88)
     db.straight(320)
