@@ -5,7 +5,7 @@ from safe import run_angle_safe, run_angle_safe_async, safe_turn
 def run2(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr):
     db.use_gyro(True)
     prime_hub.display.char("R")
-    db.settings(straight_speed=1000)
+    db.settings(straight_speed=950)
     db.settings(turn_rate=800)
     db.settings(turn_acceleration=450)
     db.straight(10)
