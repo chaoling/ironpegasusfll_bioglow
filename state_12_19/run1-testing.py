@@ -3,10 +3,10 @@ from pybricks.tools import multitask, wait, StopWatch, run_task
 from safe import run_angle_safe, run_angle_safe_async, safe_turn
 
 def run1t(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr):
-    amBl.control.stall_tolerances(-200, 0.1)
+    amBl.control.stall_tolerances(-250, 0.1)
     async def lift_attachment_arms():
         await multitask(
-            amFr.run_until_stalled(-200),
+            amFr.run_until_stalled(-250),
             run_angle_safe_async(amBl, 1800, 250),
         )
 
