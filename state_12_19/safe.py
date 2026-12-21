@@ -45,3 +45,32 @@ def safe_turn(db, angle, absolute=False):
         wait(10)
 
     return True
+
+def run_until_stalled_or_angle(motor, speed, max_angle, then=Stop.HOLD, stall_speed=20, stall_time=200):
+    """Run at speed until stalled or max_angle degrees traveled.
+    Returns (stalled, degrees_moved)."""
+    old = motor.control.stall_tolerances()
+    motor.control.stall_tolerances(stall_speed, stall_time)
+
+    start = motor.angle()
+    motor.run(speed)
+
+    stalled = False
+    while abs(motor.angle() - start) < abs(max_angle):
+        if motor.stalled():
+            stalled = True
+            break
+        wait(10)
+
+    moved = motor.angle() - start
+    if then == Stop.HOLD:
+        motor.hold()
+    elif then == Stop.BRAKE:
+        motor.brake()
+    else:
+        motor.stop()
+
+    motor.control.stall_tolerances(*old)
+    return stalled, moved
+
+stalled, moved = run_until_stalled_or_angle(m, 300, 720)
