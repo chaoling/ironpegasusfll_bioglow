@@ -9,6 +9,7 @@ from run3 import run3
 from run4 import run4
 from run5 import run5
 from run6 import run6
+from seeds_of_renewal import r_sr
 
 prime_hub = PrimeHub()
 
@@ -34,9 +35,10 @@ RUNS = {
     "4": run4,
     "5": run5,
     "6": run6,
+    "7": r_sr
 }
-GYRO_RUNS = {"1", "2", "3", "4", "5", "6"}
-RUN_ORDER = ("1", "2", "3", "4", "5", "6")
+GYRO_RUNS = {"1", "2", "3", "4", "5", "6", 7}
+RUN_ORDER = ("1", "2", "3", "4", "5", "6", 7)
 
 
 def wait_for_imu(hub):
