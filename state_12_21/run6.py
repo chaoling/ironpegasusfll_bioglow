@@ -5,7 +5,7 @@ from safe import run_angle_safe, run_angle_safe_async, safe_turn
 # Run for Forest Elder and keystone species
 # Alignment - corner of Founder Edition
 
-def run5(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr):
+def run6(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr):
     db.use_gyro(True)
     prime_hub.display.char("R")
     db.settings(straight_speed=1080)
@@ -49,4 +49,4 @@ if __name__ == "__main__":
     amFr = Motor(Port.F, Direction.CLOCKWISE)
     csCl = ColorSensor(Port.C)
     csDr = ColorSensor(Port.D)
-    run5(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr)
+    run6(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr)

@@ -5,12 +5,13 @@ from pybricks.robotics import DriveBase
 from pybricks.tools import wait, hub_menu
 from run1 import run1
 from run2 import run2
-#from run3 import run3
-from run3_testing import run3t
+from run3 import run3
+#from run3_testing import run3t
 from run4 import run4
 from run5 import run5
 from run6 import run6
-from seeds_of_renewal import r_sr
+from run7 import run7
+from run8 import run8
 
 prime_hub = PrimeHub()
 
@@ -32,14 +33,15 @@ prime_hub.system.set_stop_button(Button.BLUETOOTH)
 RUNS = {
     "1": run1,
     "2": run2,
-    "3": run3t,
+    "3": run3,
     "4": run4,
     "5": run5,
     "6": run6,
-    "7": r_sr
+    "7": run7,
+    "8": run8,
 }
-GYRO_RUNS = {"1", "2", "3", "4", "5", "6", 7}
-RUN_ORDER = ("1", "2", "3", "4", "5", "6", 7)
+GYRO_RUNS = {"1", "2", "3", "4", "5", "6", "7","8"}
+RUN_ORDER = ("1", "2", "3", "4", "5", "6", "7", "8")
 
 
 def wait_for_imu(hub):

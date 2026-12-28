@@ -2,28 +2,54 @@ from pybricks.parameters import Direction, Port, Stop, Color, Button
 from pybricks.tools import multitask, wait, StopWatch, run_task
 from safe import run_angle_safe, run_angle_safe_async, safe_turn
 
-def run4(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr):
+# New attachment for biocentric architecture
+# Finish the biocentric architecture mission from side.
+
+def run5(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr):
+    async def turn_arm():
+        await multitask(
+            run_angle_safe_async(amBl, 1800, 600), #930 originall
+            run_angle_safe_async(amFr, 1800, 760),
+        )
+    async def turn_arm2():
+        await multitask(
+            db.straight(550),
+            run_angle_safe_async(amBl, 1800, 400),
+        )
+
     db.use_gyro(True)
     prime_hub.display.char("R")
     db.settings(straight_speed=1080)
-    db.settings(turn_rate=803)
-    db.straight(770)
-#=== Lift up Fungus ============================================================
-    run_angle_safe(amBl, 700, -550)
-    db.straight(-83)
-    db.turn(-88)
-    db.straight(320)
-    db.turn(135)
-#=== Lower speed and push Leafcutter Ant to Nest ===============================
-    db.settings(straight_speed=90)
-    db.straight(290)
+    db.settings(turn_rate=800)
+    db.settings(straight_acceleration=700)
+    db.settings(turn_acceleration=700)
+    run_task(turn_arm2())
+    db.turn(-45)
+    db.straight(310)
+    db.turn(-45)
+    #=== Lift Nesting Canopy and open Compost ==================================
+    db.settings(straight_speed=900)
+    db.settings(straight_acceleration=600)
+    db.settings(turn_acceleration=600)
+    db.straight(99)
+    #=== Push in Skylight ======================================================
+    run_angle_safe(amBl, 1000, -930)
+    db.straight(-120)
     db.settings(straight_speed=1080)
-    db.straight(-80)
-    db.turn(93)
-#=== Push down Root Cover and return to Right Launch Area ======================
-    db.straight(800)
     db.turn(45)
-    db.straight(250)
+    db.straight(-50)
+    db.turn(22)
+    db.straight(255)
+    #=== Collect Window to the Past Seed =======================================
+    run_task(turn_arm())
+    db.straight(45)
+    run_angle_safe(amFr, 1800,-130)
+    #=== Go to Right Launch Area =============================================
+    db.settings(straight_acceleration=700)
+    db.settings(turn_acceleration=700)
+    db.straight(-35)
+    db.turn(40)
+    db.straight(700)
 
 if __name__ == "__main__":
     from pybricks.hubs import PrimeHub
@@ -39,4 +65,4 @@ if __name__ == "__main__":
     amFr = Motor(Port.F, Direction.CLOCKWISE)
     csCl = ColorSensor(Port.C)
     csDr = ColorSensor(Port.D)
-    run4(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr)
+    run5(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr)
