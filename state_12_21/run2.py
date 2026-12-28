@@ -6,6 +6,7 @@ def run2(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr):
     db.use_gyro(True)
     prime_hub.display.char("R")
     db.settings(straight_speed=980)
+    db.settings(straight_acceleration=500)
     db.settings(turn_rate=800)
     db.settings(turn_acceleration=400)
     safe_turn(db, 42)
@@ -18,8 +19,6 @@ def run2(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr):
     safe_turn(db, 8)
     db.straight(-300)
     safe_turn(db, 40)
-    # db.straight(-430)
-    # safe_turn(db, 46)
 #=== Lower speed and lift Drone Survey Drone ====================================
     db.settings(straight_speed=280)
     db.straight(750)
