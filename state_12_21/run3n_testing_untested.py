@@ -15,17 +15,19 @@ def run3(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr):
             db.straight(300),
             run_angle_safe_async(amBl, 1800, 430),
         )
+#=== Lift Nesting Hatch ====================================================
     run_task(rotate_arm())
     async def pull():
         await multitask(
             run_angle_safe_async(amFr, 400, -360),
             run_angle_safe_async(amBl, 1000, -180),
         )
+#=== Push in Skylight and Compost Hatch ====================================
     run_task(pull())
     db.straight(-85)
     run_angle_safe(amFr, 400, 300)
-    db.straight(-220)
-    db.turn(15)
+    db.straight(-300)
+    db.turn(15, absolute=True)
     db.straight(200)
     async def turn_and_lift_arm():
         await multitask(
@@ -33,38 +35,15 @@ def run3(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr):
             run_angle_safe_async(amFr, 400, -300),
         )
     run_task(turn_and_lift_arm())
-    db.straight(120)
-    run_angle_safe(amFr, 200, 150) # get seed
-    db.straight(150)
-    db.turn(-45)
+    db.straight(290)
+#=== Get Window to the Past seed ===========================================
+    run_angle_safe(amFr, 200, 150)
+    db.turn(-47)
+#=== Go to left launch area ================================================
     db.settings(straight_speed=1080)
     db.settings(straight_acceleration=10000)
-    db.straight(200)
-    db.turn(-20)
-    db.straight(1000)
-    #=== Lift Nesting Canopy and open Compost =========be=========================
-    # db.settings(straight_speed=900)
-    # db.settings(straight_acceleration=600)
-    # db.settings(turn_acceleration=600)
-    # db.straight(99)
-    # #=== Push in Skylight ======================================================
-    # run_angle_safe(amBl, 1000, -930)
-    # db.straight(-120)
-    # db.settings(straight_speed=1080)
-    # db.turn(45)
-    # db.straight(-50)
-    # db.turn(22)
-    # db.straight(255)
-    # #=== Collect Window to the Past Seed =======================================
-    # run_task(turn_arm())
-    # db.straight(50)
-    # run_angle_safe(amFr, 1800,-130)
-    # #=== Go to Right Launch Area =============================================
-    # db.settings(straight_acceleration=700)
-    # db.settings(turn_acceleration=700)
-    # db.straight(-35)
-    # db.turn(40)
-    # db.straight(700)
+    db.settings(turn_acceleration=5000)
+    db.straight(1300)
 
 if __name__ == "__main__":
     from pybricks.hubs import PrimeHub
