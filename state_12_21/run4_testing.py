@@ -11,11 +11,11 @@ def run3t(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr):
     db.settings(turn_acceleration=500)
     db.turn(20)
     db.straight(540)
-    db.turn(-20)
+    db.turn(-21)
     db.straight(370)
     amFr.run_angle(1000, 3000)
 #=== Do Reaching Roots and scan for Katydid ==============================
-    # wait(750);;
+    # wait(750)
     # run_angle_safe(amBl, 150, 200)
     # run_angle_safe(amBl, 1800, 100)
 #=== Go to Right Launch Area =============================================
