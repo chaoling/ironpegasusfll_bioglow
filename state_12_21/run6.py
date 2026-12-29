@@ -14,13 +14,14 @@ def run6(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr):
     db.use_gyro(True)
     prime_hub.display.char("R")
     db.settings(straight_speed=1080)
-    db.settings(straight_acceleration=450)
+    db.settings(straight_acceleration=500)
     db.settings(turn_rate=800)
     db.settings(turn_acceleration=450)
     db.straight(560)
     run_task(turn_arm())
-    db.straight(-135)
+    db.straight(-150)
     amFr.run_angle(600, -450)
+    db.settings(straight_acceleration=10000)
     db.straight(-430)
 
 
