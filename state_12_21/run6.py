@@ -2,7 +2,7 @@ from pybricks.parameters import Direction, Port, Stop, Color, Button
 from pybricks.tools import multitask, wait, StopWatch, run_task
 from safe import run_angle_safe, run_angle_safe_async, safe_turn
 
-# Run for Forest Elder and keystone species
+# Run for Forest Elder Cane and seeds
 # Alignment - corner of Founder Edition
 def run6(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr):
     async def turn_arm():
@@ -18,15 +18,12 @@ def run6(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr):
     db.settings(turn_rate=800)
     db.settings(turn_acceleration=450)
     db.straight(560)
+#-----------------------Lift both left arm and right arm to get seed and lift the support tie--------------------------------------
     run_task(turn_arm())
     db.straight(-150)
-    amFr.run_angle(600, -450)
+    amFr.run_angle(600, -400)
     db.settings(straight_acceleration=10000)
-    db.straight(-430)
-
-
-
-
+    db.straight(-350)
 
 if __name__ == "__main__":
     from pybricks.hubs import PrimeHub
