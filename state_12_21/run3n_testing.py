@@ -39,7 +39,6 @@ def run3(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr):
     db.straight(270)
 #=== Get Window to the Past seed ===========================================
     run_angle_safe(amFr, 300, 150)
-    # db.straight(50)
     db.turn(-50)
 #=== Go to left launch area ================================================
     db.settings(straight_speed=1080)
