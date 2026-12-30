@@ -25,9 +25,9 @@ def run3(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr):
         )
 #=== Push in Skylight and Compost Hatch ====================================
     run_task(pull())
-    db.straight(-60)
+    db.straight(-70)
     run_angle_safe(amFr, 400, 300)
-    db.straight(-280)
+    db.straight(-290)
     db.turn(15, absolute=True)
     db.straight(200)
     async def turn_and_lift_arm():
@@ -39,12 +39,13 @@ def run3(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr):
     db.straight(270)
 #=== Get Window to the Past seed ===========================================
     run_angle_safe(amFr, 300, 150)
-    db.turn(-57)
+    db.straight(50)
+    db.turn(-52)
 #=== Go to left launch area ================================================
     db.settings(straight_speed=1080)
     db.settings(straight_acceleration=10000)
     db.settings(turn_acceleration=5000)
-    db.straight(1300)
+    db.straight(1200)
 
 if __name__ == "__main__":
     from pybricks.hubs import PrimeHub
