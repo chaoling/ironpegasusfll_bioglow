@@ -6,6 +6,7 @@ from safe import run_angle_safe, run_angle_safe_async, safe_turn
 # Finish the biocentric architecture mission from side.
 
 def run3(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr):
+    db.use_gyro(True)
     db.settings(straight_speed=980)
     db.settings(straight_acceleration=450)
     db.settings(turn_rate=800)
@@ -24,21 +25,21 @@ def run3(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr):
         )
 #=== Push in Skylight and Compost Hatch ====================================
     run_task(pull())
-    db.straight(-85)
+    db.straight(-60)
     run_angle_safe(amFr, 400, 300)
-    db.straight(-300)
+    db.straight(-280)
     db.turn(15, absolute=True)
     db.straight(200)
     async def turn_and_lift_arm():
         await multitask(
-            db.turn(32),
+            db.turn(35),
             run_angle_safe_async(amFr, 400, -300),
         )
     run_task(turn_and_lift_arm())
-    db.straight(290)
+    db.straight(270)
 #=== Get Window to the Past seed ===========================================
-    run_angle_safe(amFr, 200, 150)
-    db.turn(-47)
+    run_angle_safe(amFr, 300, 150)
+    db.turn(-57)
 #=== Go to left launch area ================================================
     db.settings(straight_speed=1080)
     db.settings(straight_acceleration=10000)
