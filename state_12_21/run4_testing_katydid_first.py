@@ -25,10 +25,6 @@ def run4t(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr):
     db.turn(25)
     db.straight(-565)
 #=== Do Reaching Roots and scan for Katydid ==============================
-    # wait(750)
-    # run_angle_safe(amBl, 150, 200)
-    # run_angle_safe(amBl, 1800, 100)
-#=== Go to Right Launch Area =============================================
 
 if __name__ == "__main__":
     from pybricks.hubs import PrimeHub
