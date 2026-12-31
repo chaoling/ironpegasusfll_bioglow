@@ -29,11 +29,6 @@ def run4t(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr):
     # run_angle_safe(amBl, 150, 200)
     # run_angle_safe(amBl, 1800, 100)
 #=== Go to Right Launch Area =============================================
-    # db.settings(straight_acceleration=10000)
-    # db.settings(turn_acceleration=1000)
-    # db.straight(-900)
-    # db.turn(15)
-    # db.straight(-150)
 
 if __name__ == "__main__":
     from pybricks.hubs import PrimeHub
