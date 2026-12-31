@@ -12,4 +12,4 @@ amFr = Motor(Port.F, Direction.CLOCKWISE)
 csCl = ColorSensor(Port.C)
 csDr = ColorSensor(Port.D)
 
-amFr.run_angle(500, -1400)
+amBl.run_angle(1000, 300)
