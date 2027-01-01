@@ -4,14 +4,18 @@ from safe import run_angle_safe, run_angle_safe_async, safe_turn
 
 def run8(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr):
     db.use_gyro(True)
-    prime_hub.display.char("R")
     db.settings(straight_speed=1080)
     db.settings(straight_acceleration=450)
-    db.straight(290)
+    db.settings(turn_rate=800)
+    db.settings(turn_acceleration=450)
+    db.straight(650)
+    db.turn(108)
+    db.straight(570)
+    db.turn(-18)
+    db.straight(120)
+    amBl.run_angle(1000, -360)
+    db.straight(-150)
 #=== Deposit Seeds =============================================================
-    run_angle_safe(amBl, 500, 200)
-    run_angle_safe(amBl, 500, -200)
-    db.straight(-250)
 
 if __name__ == "__main__":
     from pybricks.hubs import PrimeHub
