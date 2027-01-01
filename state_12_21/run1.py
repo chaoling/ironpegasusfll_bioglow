@@ -24,8 +24,6 @@ def run1(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr):
     db.settings(turn_acceleration=700)
 
     async def drive_to_mission():
-        # Pass the coroutines directly to multitask. Do NOT call run_task()
-        # here, because this function is already running inside run_task().
         await multitask(
             lift_attachment_arms(),
             db.straight(1000),
