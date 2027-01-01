@@ -13,7 +13,7 @@ def run8(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr):
     db.straight(570)
     db.turn(-18)
     db.straight(120)
-    amBl.run_angle(1000, -360)
+    amBl.run_angle(1000, 360)
     db.straight(-150)
 #=== Deposit Seeds =============================================================
 
