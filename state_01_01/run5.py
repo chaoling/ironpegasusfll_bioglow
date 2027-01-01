@@ -2,7 +2,7 @@ from pybricks.parameters import Direction, Port, Stop, Color, Button
 from pybricks.tools import multitask, wait, StopWatch, run_task
 from safe import run_angle_safe, run_angle_safe_async, safe_turn
 
-def run2(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr):
+def run5(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr):
     db.use_gyro(True)
     prime_hub.display.char("R")
     db.settings(straight_speed=980)
@@ -42,4 +42,4 @@ if __name__ == "__main__":
     amFr = Motor(Port.F, Direction.CLOCKWISE)
     csCl = ColorSensor(Port.C)
     csDr = ColorSensor(Port.D)
-    run2(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr)
+    run5(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr)

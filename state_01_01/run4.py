@@ -2,7 +2,7 @@ from pybricks.parameters import Direction, Port, Stop, Color, Button
 from pybricks.tools import multitask, wait, StopWatch, run_task
 from safe import run_angle_safe, run_angle_safe_async, safe_turn
 
-def run1(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr):
+def run4(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr):
     amFr.control.stall_tolerances(-250, 0.1)
     async def lift_attachment_arms():
         await multitask(
@@ -56,4 +56,4 @@ if __name__ == "__main__":
     amFr = Motor(Port.F, Direction.CLOCKWISE)
     csCl = ColorSensor(Port.C)
     csDr = ColorSensor(Port.D)
-    run1(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr)
+    run4(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr)
