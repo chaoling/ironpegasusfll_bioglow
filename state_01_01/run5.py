@@ -18,10 +18,10 @@ def run5(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr):
     db.straight(-200)
     safe_turn(db, 8)
     db.straight(-300)
-    safe_turn(db, 40)
+    safe_turn(db, 41)
 #=== Lower speed and lift Drone Survey Drone ====================================
     db.settings(straight_speed=280)
-    db.straight(750)
+    db.straight(740)
     run_angle_safe(amBl, 500, 300)
     wait(50)
     run_angle_safe(amBl, 500, -300)
