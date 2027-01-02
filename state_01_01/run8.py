@@ -10,10 +10,11 @@ def run8(prime_hub, dmA, dmE, db, amBl, amFr, csCl, csDr):
     db.settings(turn_acceleration=450)
     db.straight(650)
     db.turn(108)
-    db.straight(570)
+    db.straight(560)
     db.turn(-18)
-    db.straight(120)
+    db.straight(130)
     amBl.run_angle(1000, 360)
+    wait(750)
     db.straight(-150)
 #=== Deposit Seeds =============================================================
 
